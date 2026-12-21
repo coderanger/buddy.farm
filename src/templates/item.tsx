@@ -384,14 +384,16 @@ const ItemList = ({ item, drops, settings }: ItemListProps) => {
 
   // Locksmith sources.
   listItems.push(
-    ...item.locksmithOutputItems.map((li) => ({
-      key: `s${li.item.name}`,
-      image: li.item.image,
-      lineOne: li.item.name,
-      lineTwo: "Locksmith",
-      value: formatLocksmithQuantity(li),
-      href: linkFor(li.item),
-    })),
+    ...item.locksmithOutputItems
+      .filter((li) => !li.item.isHidden)
+      .map((li) => ({
+        key: `s${li.item.name}`,
+        image: li.item.image,
+        lineOne: li.item.name,
+        lineTwo: "Locksmith",
+        value: formatLocksmithQuantity(li),
+        href: linkFor(li.item),
+      })),
   )
 
   // Wishing well sources.
@@ -717,6 +719,7 @@ export const pageQuery = graphql`
     id
     name
     image
+    isHidden
   }
 
   query ItemTemplate($id: ID!) {
