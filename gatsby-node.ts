@@ -204,7 +204,7 @@ export const createPages: GatsbyNode["createPages"] = async ({ actions, graphql 
           id
           name
         }
-        npcs {
+        npcs(filters: { isAvailable: true }) {
           __typename
           id
           name

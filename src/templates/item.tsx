@@ -195,6 +195,7 @@ const ADJECTIVE_XP: Record<string, number> = {
 const NPCList = ({ item }: NPCListProps) => {
   const listItems: ListItem[] = item.npcItems
     .slice()
+    .filter((n) => n.npc.isAvailable)
     .sort((a, b) =>
       a.relationship === b.relationship
         ? a.npc.name.localeCompare(b.npc.name)
@@ -818,6 +819,7 @@ export const pageQuery = graphql`
             __typename
             name
             image
+            isAvailable
           }
         }
         npcRewards {
