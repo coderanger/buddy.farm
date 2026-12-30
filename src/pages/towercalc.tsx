@@ -21,6 +21,9 @@ const DEFAULT_DATA: TowerData = {
   toAK: 100,
 }
 
+// Silver cost of a single level, in millions.
+const levelCost = (level: number) => level * (level > 100 ? (level > 200 ? 150 : 100) : 50)
+
 export default () => {
   const [data, , setValues] = Calculator.useData(DEFAULT_DATA, () => ({}))
 
@@ -31,14 +34,14 @@ export default () => {
   let endCondition = () => data.fromLevel + levelsClimbed < data.toLevel
   if (data.mode === "silver") {
     const toSilver = data.toSilverUnit === "B" ? data.toSilver * 1000 : data.toSilver
-    endCondition = () => totalSilver + (data.fromLevel + levelsClimbed + 1) * 50 - 1 < toSilver
+    endCondition = () => totalSilver + levelCost(data.fromLevel + levelsClimbed + 1) - 1 < toSilver
   } else if (data.mode === "ak") {
     endCondition = () => totalAK + 99 < data.toAK
   }
   while (endCondition()) {
     levelsClimbed += 1
     const curLevel = data.fromLevel + levelsClimbed
-    totalSilver += curLevel * (curLevel > 100 ? (curLevel > 200 ? 150 : 100) : 50)
+    totalSilver += levelCost(curLevel)
     totalAK += 100
   }
   const displaySilverUnit = totalSilver > 1000 ? "B" : "M"
