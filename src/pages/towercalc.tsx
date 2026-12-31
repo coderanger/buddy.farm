@@ -22,7 +22,7 @@ const DEFAULT_DATA: TowerData = {
 }
 
 // Silver cost of a single level, in millions.
-const levelCost = (level: number) => level * (level > 100 ? (level > 200 ? 150 : 100) : 50)
+const levelCost = (level: number) => level * (level > 100 ? (level > 200 ? (level > 300 ? 500 : 300) : 100) : 50)
 
 export default () => {
   const [data, , setValues] = Calculator.useData(DEFAULT_DATA, () => ({}))
