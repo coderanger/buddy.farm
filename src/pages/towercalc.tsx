@@ -2,6 +2,7 @@ import { Calculator } from "../components/calculator"
 import { Input } from "../components/input"
 import ButtonGroup from "react-bootstrap/ButtonGroup"
 import React from "react"
+import { levelCost } from "../utils/tower"
 
 interface TowerData {
   fromLevel: number
@@ -20,9 +21,6 @@ const DEFAULT_DATA: TowerData = {
   toSilverUnit: "B",
   toAK: 100,
 }
-
-// Silver cost of a single level, in millions.
-const levelCost = (level: number) => level * (level > 100 ? (level > 200 ? (level > 300 ? 500 : 300) : 100) : 50)
 
 export default () => {
   const [data, , setValues] = Calculator.useData(DEFAULT_DATA, () => ({}))

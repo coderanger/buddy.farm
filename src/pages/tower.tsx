@@ -4,9 +4,10 @@ import { graphql, PageProps, Link } from "gatsby"
 import Layout from "../components/layout"
 import List, { ListItem } from "../components/list"
 import linkFor from "../utils/links"
+import { levelCost } from "../utils/tower"
 
 const towerCostString = (level: number) => {
-  const cost = level * 50 * Math.ceil(level / 100)
+  const cost = levelCost(level)
   if (cost >= 1000) {
     return `${(cost / 1000).toLocaleString()}B`
   } else {
