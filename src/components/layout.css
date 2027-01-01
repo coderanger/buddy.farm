@@ -7,3 +7,7 @@ html.dark .accordion-item,
 html.dark .table > :not(caption) > * > * {
   color: #e1e1e1 !important;
 }
+
+html.dark .form-control::placeholder {
+  color: #8a8a8a !important;
+}
